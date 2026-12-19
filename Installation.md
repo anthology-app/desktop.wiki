@@ -4,7 +4,7 @@ Run `uname -m` and download the matching package and `SHA256SUMS` from the same 
 
 | System | Package suffix |
 | --- | --- |
-| Arch Linux or CachyOS on Intel or AMD | `-x86_64.pkg.tar.zst` |
+| Arch Linux on Intel or AMD | `-x86_64.pkg.tar.zst` |
 | Arch Linux ARM on 64-bit ARM | `-aarch64.pkg.tar.zst` |
 
 If a package is unavailable, [build from source](https://github.com/anthology-app/desktop/blob/main/docs/development.md).

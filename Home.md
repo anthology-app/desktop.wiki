@@ -4,7 +4,7 @@ Watch YouTube videos and listen to YouTube Music in one native Linux app. You ca
 
 | Task | Guide |
 | --- | --- |
-| Install or upgrade Anthology on Arch Linux or CachyOS | [Installation](https://github.com/anthology-app/desktop/wiki/Installation) |
+| Install or upgrade Anthology on Arch Linux | [Installation](https://github.com/anthology-app/desktop/wiki/Installation) |
 | Search for a song, open a YouTube link, or start playback | [Getting started](https://github.com/anthology-app/desktop/wiki/Getting-Started) |
 | Use the expanded player, try radio, or turn on subtitles | [Playback and queues](https://github.com/anthology-app/desktop/wiki/Playback) |
 | Follow creators, organize playlists, or share media | [Library and subscriptions](https://github.com/anthology-app/desktop/wiki/Library) |
