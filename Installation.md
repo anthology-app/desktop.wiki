@@ -12,7 +12,7 @@ On Arch Linux ARM, check [Deno availability](#deno-on-arch-linux-arm) first.
 ## Before upgrading
 
 - **Back up first** if you may downgrade. Quit Anthology and copy the [full application data directory](https://github.com/anthology-app/desktop/wiki/Settings-and-Local-Data#library-and-maintenance).
-- If you used the old pacman repository, remove the `[anthology]` section from `/etc/pacman.conf`. Leave the installed app and your data in place.
+- If you are switching from the retired Forgejo package feed to GitHub downloads, remove only the `[anthology]` section that points to Forgejo from `/etc/pacman.conf`. Keep your installed app and data. If you use a maintained pacman repository, follow its upgrade instructions instead.
 
 ## Install or upgrade
 
@@ -61,6 +61,7 @@ Removal keeps your library, caches and downloads. **Deleting the data directory 
 
 | Downgrade | What you need |
 | --- | --- |
+| Between 0.2.30, 0.2.31 and 0.2.32 | These versions use the same library format |
 | 0.2.30 or later to 0.2.29 or earlier | A full data backup from before the 0.2.30 upgrade |
 | 0.2.25 or later to 0.2.24 or earlier | A full data backup from before the 0.2.25 upgrade |
 

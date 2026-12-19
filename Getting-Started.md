@@ -1,11 +1,13 @@
 ## Set up playback
 
+On Arch Linux, choose when to download yt-dlp. Flatpak test builds come with yt-dlp ready to use.
+
 | On first launch | What happens |
 | --- | --- |
 | **Set Up Playback** | Downloads yt-dlp from GitHub now. |
 | **Do This Later** | Downloads it the first time you play or save media. |
 
-The Arch package checks for updates to yt-dlp after use. Flatpak test builds already include it.
+The Arch package checks for yt-dlp updates in the background after you use it. To update yt-dlp in a Flatpak test build, install a newer bundle.
 
 ## Play something
 
