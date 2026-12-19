@@ -1,8 +1,16 @@
-## Desktop controls
+## Keep playing in the background
 
-Anthology exposes playback controls over MPRIS as `org.mpris.MediaPlayer2.Anthology`. With artwork disk caching enabled, the desktop controls can show the current cover even while the window is hidden. Anthology’s tray menu provides **Show Anthology**, **Play/Pause**, and **Quit**.
+1. Turn on **Preferences → General → Close to tray**.
+2. Close the window. Playback, downloads and refreshes continue.
+3. Use the tray menu to **Show Anthology**, **Play/Pause** or **Quit**.
 
-Enable **Close to tray** in **Preferences** to keep playback, downloads, and refreshes running while the window is hidden. Without an active tray host, closing the window quits normally. Quitting stops playback and owned helpers and saves accepted local state.
+Without a working tray host, closing the window quits Anthology.
+
+## Desktop media controls
+
+Use your desktop’s media controls to pause or resume playback. Enable artwork disk caching to show cover art when the app is hidden.
+
+## Keyboard shortcuts
 
 | Shortcut | Action |
 | --- | --- |

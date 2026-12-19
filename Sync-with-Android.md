@@ -1,39 +1,55 @@
-Sync is optional and off by default. Ordinary browsing, playback, library edits, downloads, and saved queues work without pairing or an account. Your devices keep their local libraries and accept edits while offline.
+## Pair your devices
 
-On desktop, open **Preferences → Sync**, turn on **Enable sync**, and choose **Pair device**. The pairing dialog automatically creates a QR code using this computer’s active LAN or VPN address. On Android, open **Settings → Sync**, enable sync, and scan the QR code or paste the code from **Copy pairing code**. **Text pairing code** also exposes selectable text for TV, keyboard, screen reader, and camera-free use. A code works once and expires after five minutes. Treat it as a temporary password.
+Use the same local network or a VPN that lets your devices reach each other. Keep Anthology running on the computer during sync.
 
-**Advanced**, below **Sharing options**, shows the detected **Computer address** with a copy button. If several networks are available, choose the one shared with Android under **Network address** before pairing. **Use a different address** makes the same address field editable for VPN or other custom setups; switching back restores the detected address and retains the custom value for later. The pairing dialog does not expose an address field.
+1. On the computer, open **Preferences → Sync** and turn on **Enable sync**.
+2. Choose **Pair device**.
+3. On Android, open **Settings → Sync** and enable sync.
+4. Scan the QR code or use **Copy pairing code** and paste it on Android.
+5. Choose **Sync now** on Android to check the connection.
 
-Expand **Sharing options** to choose whether to share history and playback progress. Both choices initially remain off. Library data syncs whenever sync is enabled, independently of these two options.
+**Keep the code private.** It works once and expires after five minutes. Never include it in a screenshot or bug report.
 
-Keep desktop Anthology running when you want Android to sync. Tray mode keeps the host available. The host stops when Anthology quits. Both devices must be on the same local network or a VPN that permits connections to the desktop. The host first binds TCP port 47831. If that port is occupied, the operating system selects an available port. Anthology remembers that port in its private recovery checkpoint and tries it on the next start, keeping paired endpoints stable while the port remains available. The selected port appears in **Advanced → Computer address** and in new pairing codes. The host accepts private IPv4, carrier-grade NAT VPN addresses, IPv6 unique-local/link-local addresses, and loopback. Globally routed addresses are outside this initial scope. This feature does not configure your router, forward ports, or provide public hosting. Desktop does not advertise a discovery service or scan the network. It reads its own interface addresses locally; Android connects directly to the address in the pairing code.
+## Choose what to share
 
-The **Enable sync** row shows availability and changes awaiting acknowledgement. **Paired devices** shows how many updates each Android device has received during a transfer. It also shows when the device last connected and last completed sync. Completion reporting requires Android 0.7.2 or later. Use **Disconnect** to revoke a device. Android offers **Sync now**, connection status, pending changes, and recovery instructions. Android also schedules bounded background work when permitted by its network, battery, storage, and lifecycle conditions. Allow local-network access when Android asks; denied permission leaves the local library usable. Background sync is opportunistic, so use Sync now when you need an immediate check.
+Open **Sharing options**. History and progress start off. Both devices must allow a category for it to sync.
 
-## What is shared
+| Data | When it syncs |
+| --- | --- |
+| Likes, follows, subscriptions, playlists and their order | Whenever sync is on |
+| Recommendation feedback and recent collections | Whenever sync is on |
+| Playback history and play counts | With history sharing enabled |
+| Resume positions, watched status and resets | With progress sharing enabled |
+| Downloads, queues, caches, paths and interface settings | Stay on each device |
 
-Video and Music remain separate. Portable library data includes media and creator identities, channel subscriptions and artist follows, likes, local playlists, saved upstream playlists, playlist occurrences and their order, recommendation feedback, and recent collections. A playlist can contain the same media several times; each occurrence remains independent.
+The first sync merges existing libraries. Incoming progress takes effect the next time you play an item.
 
-History sharing merges playback activity and play counts. Progress sharing includes resume positions, completion/watched state, rewatches, and explicit resets. Each device controls these two choices independently; the host must also permit the corresponding data. Pausing history stops new recorded plays and playback-position updates, including saved queue progress. Previously saved history and progress remain available. Explicit watch-state edits and clearing history still apply while recording is paused. History removal and clear-history actions propagate when history sharing is permitted. A stale device cannot put cleared activity back. Reset progress similarly prevents delayed checkpoints from an earlier session from restoring that progress.
+## Check progress
 
-Incoming progress changes saved library state. It never seeks, starts, stops, or replaces active playback. The next explicit selection uses saved progress according to the app’s usual playback rules. Backward seeks are preserved; the system does not take the largest position as its merge rule.
+- **Paired devices** shows how many updates arrived and when each device last connected.
+- Android 0.7.2 or later also reports when it completed sync.
+- Android may delay background work to save battery. Use **Sync now** for an immediate check.
 
-Queues, downloaded files, download ownership, paths, caches, hardware settings, and interface preferences stay on each device. Desktop exports catalog metadata only when a portable like, playlist entry, follow, feedback action, or permitted activity record requires it. Cache-only and queue-only identities, and identities used only by unshared activity, are withheld. New browsing-only metadata stays in the local catalog. When it becomes eligible to share, the next sync can send its current metadata and credits. This does not retract metadata already received by another device. No preferences are included in protocol 1’s portable-settings allowlist. Clearing an automatic cache or pruning a local recent-collection view is local maintenance, rather than a request to erase another device’s activity.
+## Fix a connection
 
-## Disconnecting and privacy
+| Problem | Try this |
+| --- | --- |
+| Desktop is unavailable | Open Anthology, unlock the desktop keyring and check that **Enable sync** says **Ready**. |
+| Wrong network | Under **Advanced → Network address**, select the network you share with Android. |
+| Address changed | Check **Advanced → Computer address** and update the address on Android. |
+| Name doesn’t resolve | Try the computer’s numeric LAN address. Avoid loopback and wildcard addresses. |
+| Connection times out | Allow Android local network access. Check guest Wi-Fi isolation and the displayed TCP port on the computer’s firewall. |
+| Certificate changed | Confirm the new code on the computer and pair again. |
+| Version mismatch | Update both apps and retry. |
 
-Turn sync off to stop connections and transfers. Your local data and remembered pairing remain. Offline edits are retained for a later merge. Sharing history or progress is a separate decision from enabling sync; turning sharing off does not retract copies already shared with another device. Explicit history removal, clearing, and progress reset are the tools for removing shared activity.
+## Stop sharing
 
-On desktop, **Disconnect** revokes a device’s credential immediately. On Android, **Forget desktop** stops sync and erases its protected credential; it also asks the host to revoke the credential when reachable. If the desktop is unreachable, revoke the device from desktop settings as well. Pair again with a new code to reconnect. Pairing does not wipe either library.
+| Action | Result |
+| --- | --- |
+| Turn off **Enable sync** | Stops transfers and keeps the pairing. |
+| Choose **Disconnect** on desktop | Revokes that device’s access immediately. |
+| Choose **Forget desktop** on Android | Removes the saved desktop connection. |
 
-Each paired device receives a different random credential. Android protects credentials using Android Keystore encryption. Desktop protects its private certificate key through the desktop Secret Service keyring; unlock the keyring if the host cannot start. A self-signed EC certificate is created locally, and pairing carries its exact SHA-256 certificate identity. Subsequent HTTPS connections must match it, including after an address change. A changed or expired certificate requires deliberate re-pairing. There is no cleartext or trust-all fallback. Do not copy a pairing code into a bug report or commit a real library to source control.
+Clearing shared history propagates to paired devices. Earlier activity can remain in the local sync journal for recovery.
 
-## Recovery and limits
-
-If Android cannot connect, confirm that desktop **Enable sync** says **Ready** and check **Advanced → Computer address**. A `.local` hostname needs working multicast name resolution on both devices; numeric addresses work without it. `0.0.0.0` and `::` are listener addresses, and loopback addresses such as `127.0.0.1` point at Android itself, so do not put them in a pairing code. After an address or port change, update Android’s connection address or create and scan a fresh code. Allow the selected TCP port from your LAN or VPN in the desktop firewall. Guest Wi-Fi or client isolation can also prevent devices from reaching each other.
-
-If the desktop address changes, update the Android connection address while retaining the paired certificate identity. If the identity changed, confirm the new code on the desktop and re-pair. Version errors mean both apps need a compatible sync protocol; update both before retrying.
-
-Interrupted syncs resume without duplicating plays or playlist entries. Keep a separate backup. Sync cannot restore changes lost from every device.
-
-Clearing history hides it from library views. Earlier activity can remain in the local sync journal, even with sync turned off. Avoid manually deleting journal records. See the [technical sync notes](https://github.com/anthology-app/desktop/blob/main/docs/sync.md) for storage and recovery details.
+Keep a separate [backup](https://github.com/anthology-app/desktop/wiki/Settings-and-Local-Data#library-backup). Sync cannot recover changes lost from every device.

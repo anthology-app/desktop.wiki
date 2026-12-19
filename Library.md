@@ -1,31 +1,55 @@
-## Your library
+## Find saved items
 
-Open **Subscriptions** or **Artist follows**, **Liked videos** or **Liked songs**, **History**, or **Playlists** directly from the navigation sidebar. Filter and sort these local collections without contacting a provider. Fields such as **Filter liked songs** affect only the current local collection; the header searches YouTube, YouTube Music, or **Your Library**, depending on the selected scope. Media search matches titles, displayed credits, and linked creators; playlist search keeps track order and editing identities. Cached-song Play and Shuffle use the full filtered collection, while playlist Play uses the full playlist. More items load as you scroll, and visible rows are recycled to keep large collections responsive.
+Pick **Video** or **Music** in the sidebar. Each mode keeps its own library.
 
-Subscribe or follow from creator-card menus or detail-page buttons. The actions change to **Unsubscribe** or **Unfollow** when saved and update across visible views. Like media or add it to a playlist from a card's menu or its details; liked state stays synchronized between menus and detail buttons. Artist and channel cards use consistent sizes, and artwork stays visible while scrolling. Subscriptions shows a loading message while reading saved channels. Detail playback actions use icons and labels. The watch description initially shows up to four rendered lines, preserving paragraph breaks and links. **Show more** reveals the remaining text and **Show less** restores the preview. The preview adapts when the window is resized, and no button appears when the full description fits. The playback settings popover shows the loaded resolution and your quality preference alongside speed and subtitles. **Automatic** can lower quality after sustained buffering or repeated stream failures on on-demand videos. A manually selected quality stays in effect. Playlist pages provide Play and Shuffle actions; secondary editing and download actions are in their menus.
+| Looking for | Open |
+| --- | --- |
+| Channels or artists | **Subscriptions** or **Artist follows** |
+| Favorites | **Liked videos** or **Liked songs** |
+| Recent plays | **History** |
+| Saved collections | **Playlists** |
+| A title across collections | **Search → Your Library** |
 
-Subscribed channels and followed artists appear in a horizontal carousel. Subscriptions opens from its local cache while new uploads refresh in the background. Successful checks stay fresh for 30 minutes, including after restarting the app. Video subscription checks use channel listings through the shared browsing provider. New uploads merge at the top without waiting for every channel. Publication dates use the channel listing metadata; relative dates are anchored when fetched, and items without a date appear last.
+A page filter searches only that collection. Choose **Clear Filter** to see everything again.
 
-In **Video → Subscriptions**, scroll down near the end to load a small batch of older uploads, or choose **Load older uploads**. Loaded pages are deduplicated and merged by publication date while keeping your visible card in place. Saved pagination bookmarks can resume from retained cached pages on a later visit. Automatic older loading applies to the unfiltered **Recent first** view; filters and other sort orders work on uploads already loaded, with the button available to request more. A batch containing no new visible uploads pauses automatic loading until you choose the button again. If loading fails, existing uploads remain available and the button offers **Try again**. Leaving the page or changing filters or categories cancels the pending older load.
+## Follow a creator
 
-**Unsubscribe** removes that channel's entries from the subscription feed immediately. A refresh already in progress cannot add them back after you unsubscribe or reopen the page. Subscription caches and bookmarks stay on your device and can be removed through **Clear Browsing Cache** in [Settings and local data](https://github.com/anthology-app/desktop/wiki/Settings-and-Local-Data#caches).
+1. Open a channel or artist page, or use its card menu.
+2. Choose **Subscribe** or **Follow**. Use **Undo** if you change your mind.
+3. Choose **Pin to Sidebar** for quick access on this device. You can also pin a saved playlist.
 
-Use **Add playlist** beside the Playlists heading to create a local playlist or save a public service playlist. An empty Playlists page also offers **Create Playlist** and **Save Public Playlist** directly. Other empty library pages offer a relevant search action, or **Clear Filter** when no local items match. Empty Cached songs pages hide Play and Shuffle. Local playlists can be renamed, reordered, and edited. Saved service playlists are read-only mirrors. The first import shows its progress and offers **Try Again** after a failure. Saved tracks stay playable during refresh. Local playlist covers combine up to four covers from the playlist, favoring tracks you play most often.
+### Load older uploads
 
-Home groups recommendations from your follows, likes, saved playlists, and local activity. In narrow windows, Music Home initially shows four Quick picks. **Show all** expands the remaining picks and **Show less** collapses them, keeping mixes and collections easier to reach. Music starts with quick picks, **Favorites mix**, and **Discovery mix** when suitable songs are available, followed by recent albums and playlists, artists, and discovery songs. Favorites draws from liked and frequently played music; discovery uses unplayed, unsaved suggestions. Recent collections appear after successful playback; saved playlists fill the shelf before then. Video places unfinished videos with saved progress in **Continue watching**, immediately above **Watch again** for completed videos, including manually watched marks. **Picked for you** and **From your subscriptions** in Video Home exclude videos marked watched, previously played, or carrying a saved playback position. Marking a video unwatched makes it eligible again. Use a card's menu to dismiss an item or hide its creator. **Reset recommendations** in **Preferences** clears recommendation feedback and Home candidate caches; library content and history remain available.
+Open **Video → Subscriptions**. Saved uploads appear immediately. Successful refreshes stay current for 30 minutes.
 
-## Creator and collection pages
+- In **Recent first**, scroll near the end with no filters active.
+- With a filter or another sort order, choose **Load older uploads**.
+- If loading stops, choose the button again or select **Try again**.
 
-Artist pages show popular songs, albums, singles/EPs, related artists, monthly listeners, and an expandable biography when supplied by the service. **Show more** opens the popular-song collection when available. Album pages show track counts, credits, release year, and total runtime when known. Song headers include artist and album links when available and keep the current song out of its own suggestions. Biography URLs are clickable. In Quick Picks, click an artist credit to open the artist page or look up the credit in artist search.
+Unsubscribing removes that channel’s entries from the feed.
 
-Channel pages expose **Videos**, **Live**, and **Playlists** tabs when available. Choose **Newest**, **Popular**, or **Oldest** where the channel supports sorting. More content loads as you scroll. Play, Shuffle, and collection queue actions prepare the remaining pages before changing the queue; cancelling or failing preparation preserves the existing queue.
+## Create or save a playlist
 
-Artist, release, and playlist pages group the title, credits, and playback actions beside the artwork. Narrow windows stack the artwork and details and wrap the actions. Singles and EPs are labeled when the service supplies the release type. On a public playlist page, choose **Save Playlist** to keep a local copy. The same button becomes **Open Saved Playlist** once the copy exists. Creator links highlight independently from the surrounding card. Home and followed-feed pages retain refresh controls; local likes, history, playlists, and cached songs update automatically. Saved service playlists have **Refresh playlist** in their own menu.
+Choose **Add playlist** beside the Playlists heading.
 
-Square artwork cards stay consistently sized in sparse and full grids and shelves. Page changes, shelf paging, hover feedback, and keyboard focus use consistent transitions. Shelf movement can be interrupted by input, and system reduced-motion settings take effect immediately.
+| Option | What you can change |
+| --- | --- |
+| **Create Playlist** | Rename it, edit the items or change their order. |
+| **Save Public Playlist** | Keep a read-only copy. Previously saved tracks remain playable during refresh. |
 
-Likes and follows show feedback while saving and offer **Undo** after completion. A later local or synced edit takes precedence over an older Undo action.
+To keep the files offline, choose [Download playlist](https://github.com/anthology-app/desktop/wiki/Downloads).
 
-## Sharing media
+## Tune Home
 
-Below a video, **…** offers **Add to queue**, **Share**, **Copy link**, and watched-state actions. Queue and watched-state actions pause while playback changes are in progress; sharing and link copying remain available. Open **… → Share** to see the canonical YouTube link. Enable **Include timestamp** to start at the playback position captured when you opened the dialog, then choose **Copy link**. Timestamps are unavailable for live or unseekable media. In the expanded music player, open **Song options → Copy song link** to copy the YouTube Music link without opening a dialog.
+- **Continue watching** lists unfinished videos. **Watch again** lists completed ones.
+- Use a video’s menu to mark it watched or unwatched, or to reset its progress.
+- **Favorites mix** uses liked and frequently played songs. **Discovery mix** suggests music you haven’t played or saved.
+- Use the card menu to dismiss an item or hide a creator. **Reset recommendations** clears feedback and keeps your library and history.
+
+## Share a link
+
+1. Below a video, open **… → Share**.
+2. For a seekable video, turn on **Include timestamp** to share the position captured when you opened the dialog.
+3. Choose **Copy link**.
+
+For music, choose **Song options → Copy song link**.

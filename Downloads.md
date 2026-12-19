@@ -1,13 +1,32 @@
-## Downloads
+## Save media
 
-Choose **Download** from media details, or **Download playlist** from a saved playlist. Select audio or video and the maximum video resolution. Open **Offline → Downloads** in Video or Music to track jobs and play files you saved. Filter the collection by **Active**, **Needs Attention**, or **Ready to Play**. Find folder and removal actions in the row menu. **Offline → Cached Songs** shows temporary songs that the cache may remove to free space. **Preferences → Storage** lets you verify saved files, choose separate Music and Video download folders, move existing managed downloads to a new folder, and set the maximum quality.
+1. Open media details and choose **Download**. For a saved playlist, select **Download playlist**.
+2. Choose audio or video. For video, select a maximum resolution.
+3. Open **Offline → Downloads** in the same mode to check progress.
 
-**Play Downloaded Media** opens the copy selected in Downloads. If Anthology remembers the queue entry across restarts, it also remembers which download you selected. During ordinary playback, Anthology can try another saved copy, a cached song, or a stream if a download cannot be read.
+## Find a download
 
-Downloads and the player show embedded covers and thumbnails when available. Anthology creates a thumbnail from a local frame for a downloaded video without one. For songs without embedded covers, open **Downloads** or **Cached Songs** while connected to fill in available covers. The image cache keeps this artwork for offline use. Set **Maximum cached images** to **0** in **Preferences → Storage** to use memory only.
+| Filter | What to do |
+| --- | --- |
+| **Active** | Check progress. Unfinished transfers restart when Anthology reopens. |
+| **Needs Attention** | Check the connection, free space and folder permissions. Choose **Retry Download**. |
+| **Ready to Play** | Choose **Play Downloaded Media** to play that exact copy. |
 
-Temporary connection failures retry automatically. If a job still fails, its download row explains whether to check the connection, free space, or folder permissions before using **Retry Download**. For missing download tools, open **Troubleshooting** from the row menu and choose **Run Check** under **Public Playback Check**. Supported segmented downloads finish only after every part arrives.
+To find a file on disk, open the row menu. When the queue is remembered, Anthology also remembers which copy you chose.
 
-Suitable identical requests share an intact file. **Remove playlist downloads** appears only when a download plan or ownership exists and asks before removing completed files. Removing a playlist item keeps files needed by another download owner. Moved, edited, replaced, and unrelated files are preserved. Unfinished transfers restart when Anthology reopens; failed and cancelled jobs wait for an explicit retry.
+## Downloads or cached songs?
 
-See [Downloads settings](https://github.com/anthology-app/desktop/wiki/Settings-and-Local-Data#downloads) and [Troubleshooting](https://github.com/anthology-app/desktop/wiki/Troubleshooting).
+| Collection | How long files stay |
+| --- | --- |
+| **Downloads** | You decide when to remove them. |
+| **Cached Songs** | Anthology can evict older songs to free space. Only complete songs appear here. |
+
+To fill in missing covers, open either page while connected. Keep **Maximum cached images** above zero for offline artwork.
+
+## Move or remove files
+
+- Open **Preferences → Storage** to choose separate Music and Video folders, move files or verify saved downloads.
+- Use the row menu to remove a download.
+- Choose **Remove playlist downloads** to review the removal before confirming. Files needed by another download stay in place.
+
+**Back up downloaded files separately.** A [library backup](https://github.com/anthology-app/desktop/wiki/Settings-and-Local-Data#library-backup) excludes the media itself.

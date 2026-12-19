@@ -1,60 +1,71 @@
-## Arch Linux packages
+## Choose an Arch Linux package
 
-Run `uname -m` and download the matching package and `SHA256SUMS` from the same [GitHub release](https://github.com/anthology-app/desktop/releases).
+Run `uname -m` to check your architecture.
 
-| System | Package suffix |
+| Result | Download the file ending in |
 | --- | --- |
-| Arch Linux on Intel or AMD | `-x86_64.pkg.tar.zst` |
-| Arch Linux ARM on 64-bit ARM | `-aarch64.pkg.tar.zst` |
+| `x86_64` | `-x86_64.pkg.tar.zst` |
+| `aarch64` | `-aarch64.pkg.tar.zst` |
 
-If a package is unavailable, [build from source](https://github.com/anthology-app/desktop/blob/main/docs/development.md).
+On Arch Linux ARM, check [Deno availability](#deno-on-arch-linux-arm) first.
 
-### Deno on Arch Linux ARM
+## Before upgrading
 
-Anthology needs Deno 2.9.8 or newer in the 2.x series. If your repositories provide it, pacman can install it with Anthology. Otherwise, download the matching `anthology-VERSION.tar.gz` source archive from the release and extract it. Install `base-devel`, then run the following from the extracted source directory as a regular user. Review the [Deno recipe](https://github.com/anthology-app/desktop/blob/main/packaging/arch/deno-bin/PKGBUILD) before building.
+- **Back up first** if you may downgrade. Quit Anthology and copy the [full application data directory](https://github.com/anthology-app/desktop/wiki/Settings-and-Local-Data#library-and-maintenance).
+- If you used the old pacman repository, remove the `[anthology]` section from `/etc/pacman.conf`. Leave the installed app and your data in place.
 
-```bash
-sudo pacman -Syu --needed base-devel
-(cd packaging/arch/deno-bin && makepkg -si)
+## Install or upgrade
+
+1. Open [GitHub Releases](https://github.com/anthology-app/desktop/releases) and expand **Assets**. If a package is unavailable, you can [build from source](https://github.com/anthology-app/desktop/blob/main/docs/development.md).
+2. Put the matching package and `SHA256SUMS` from that release in an empty folder.
+3. Open a terminal in that folder and update your system.
+
+   ```sh
+   sudo pacman -Syu
+   ```
+
+4. Verify the download and install it only if the checksum passes.
+
+   ```sh
+   sha256sum --check --ignore-missing SHA256SUMS && sudo pacman -U ./anthology-*-"$(uname -m)".pkg.tar.zst
+   ```
+
+5. Open **Anthology** from the application menu. Follow [Getting started](https://github.com/anthology-app/desktop/wiki/Getting-Started) to set up playback.
+
+Repeat these steps for a new release. The checksum verifies file integrity. Release packages are unsigned.
+
+## Deno on Arch Linux ARM
+
+Anthology needs Deno 2.x, version 2.9.8 or newer. If your repositories provide it, pacman can install it with Anthology.
+
+Otherwise, use the separate Deno package.
+
+1. Download and extract `anthology-VERSION.tar.gz` from the same release.
+2. Review the [Deno recipe](https://github.com/anthology-app/desktop/blob/main/packaging/arch/deno-bin/PKGBUILD).
+3. From the extracted source directory, run these commands as a regular user.
+
+   ```sh
+   sudo pacman -Syu --needed base-devel
+   (cd packaging/arch/deno-bin && makepkg -si)
+   ```
+
+Check for Deno updates when upgrading Anthology.
+
+## Remove or downgrade
+
+```sh
+sudo pacman -Rns anthology
 ```
 
-This installs the upstream runtime as a separate system package. Check for runtime updates when upgrading Anthology.
+Removal keeps your library, caches and downloads. **Deleting the data directory also deletes downloads in the default folders.**
 
-### Install or upgrade
+| Downgrade | What you need |
+| --- | --- |
+| 0.2.30 or later to 0.2.29 or earlier | A full data backup from before the 0.2.30 upgrade |
+| 0.2.25 or later to 0.2.24 or earlier | A full data backup from before the 0.2.25 upgrade |
 
-If you previously used the dedicated pacman repository, remove its `[anthology]` section from `/etc/pacman.conf`. Leave your installed app and local data in place.
-
-Use a fresh directory containing only those two downloads. Update the system and verify the checksum before installing. Stop if verification fails.
-
-```bash
-sudo pacman -Syu
-sha256sum --check --ignore-missing SHA256SUMS && sudo pacman -U ./anthology-*-"$(uname -m)".pkg.tar.zst
-```
-
-Repeat these steps for each new release. Pacman installs system dependencies. The checksum checks file integrity and does not provide a package signature.
-
-Anthology 0.2.25 upgrades the desktop library on first launch and preserves saved data and existing Android pairing. Returning to Anthology 0.2.24 or earlier requires restoring a full application-data backup made before upgrading. Quit Anthology before backing up or restoring the data directory. For backup details, see [Settings and local data](https://github.com/anthology-app/desktop/wiki/Settings-and-Local-Data#library-and-maintenance).
-
-Launch Anthology from your application menu or run:
-
-```bash
-anthology
-```
-
-The welcome screen offers **Set Up Playback** to download yt-dlp from GitHub. Choose **Do This Later** to let Anthology set it up when playback or a download first needs it. The app updates yt-dlp in the background. [Native packaging](https://github.com/anthology-app/desktop/blob/main/docs/packaging.md)
+Quit Anthology and restore a backup compatible with the older version before opening it.
 
 ## Flatpak
 
-Flatpak builds are for testing on x86_64 and ARM64. They include yt-dlp and use separate app data. They are not published on GitHub Releases or Flathub. See the [developer build instructions](https://github.com/anthology-app/desktop/blob/main/docs/flatpak.md).
-
-## Build from source
-
-A development build requires Vala, Meson, Ninja, GTK4, libadwaita, libmpv, Python, and the pinned helper dependencies. Follow the [development guide](https://github.com/anthology-app/desktop/blob/main/docs/development.md) for dependency versions, setup, and local launch commands.
-
-## Removal and local data
-
-`sudo pacman -Rns anthology` removes the app while preserving your library, caches, and downloaded media. For optional manual cleanup, quit Anthology and review the application data and cache directories listed in [Settings and local data](https://github.com/anthology-app/desktop/wiki/Settings-and-Local-Data). The default downloads live inside the application data directory; deleting that directory also deletes those files. Back up anything you want to keep. Downloads in custom folders outside it remain.
-
-## Downgrading from Desktop 0.2.30
-
-Desktop 0.2.30 upgrades the local library and preserves existing Android pairing. If you may return to Desktop 0.2.29 or earlier, quit Anthology and back up its application data before upgrading. Restore that backup before opening the older version.
+[Flatpak test builds](https://github.com/anthology-app/desktop/blob/main/docs/flatpak.md) are available through GitHub Actions for x86_64 and ARM64. They use separate app data and include yt-dlp. They aren’t published on GitHub Releases or Flathub.
