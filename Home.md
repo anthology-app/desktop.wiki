@@ -1,5 +1,3 @@
-Watch YouTube videos and listen to YouTube Music in one native Linux app. You can start without an account. Your library and history stay on your computer unless you choose to sync them.
-
 ## What do you want to do?
 
 | Task | Guide |
