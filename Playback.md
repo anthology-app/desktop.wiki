@@ -1,0 +1,35 @@
+## Navigation and expanded music player
+
+Use the **Video / Music** switch at the top of the sidebar to change modes. **Home** stands above the **Library** group. Both apply to the selected mode. New profiles use a labeled desktop sidebar. Use the sidebar button or F9 to hide or show it. The main menu moves to the content header while the sidebar is hidden. Use the Up and Down arrow keys while the sidebar is focused to open the selected destination. Activating the current destination returns to it from the player. At narrow widths the navigation button opens a full-page view; choosing a destination returns to content. Each mode retains its page and scroll position, and switching modes leaves playback running. Library filters clear when you navigate away. Watch opens with the navigation sidebar hidden. Use the sidebar button or F9 to bring it back. Leaving Watch restores the browsing sidebar layout. Fullscreen keeps sidebar gestures disabled.
+
+To add a shortcut, open the menu on a saved playlist, followed artist, or subscribed channel and choose **Pin to Sidebar**. The shortcut appears under **Pinned** in the selected mode. Use the same item menu or the shortcut’s remove button to unpin it. Pins stay on this device.
+
+Click the mini-player artwork or use Ctrl+P to open **Now Playing**. Open **Up Next** with Ctrl+J or the Up Next button. The player centers its song metadata and balanced columns using native theme colors, with volume beside the timeline. Choose **Song options → Collapse player** to return to browsing. The **Up next** heading and Autoplay control stay visible while songs scroll. Its rows and Music Home quick picks omit durations. The queue opens as a panel beside the current page on wide windows and as a dedicated page on narrow windows. The compact player shows elapsed and total time beside its seek bar, or Live for a livestream. Open **Song options → Song details** to see details. Click an upcoming song to play it; its menu can move or remove it.
+
+## Radio and suggestions
+
+Use **Start radio** from a song menu or the player to replace the Music queue with that song and related tracks. Radio respects hidden artists and dismissed songs, avoids duplicates, and fetches another batch at the end. A failed initial request leaves the current queue intact. **Stop radio** keeps the queued songs; restoring a queue after restart does not resume an active radio session.
+
+Turn on **Autoplay** in the Music queue to keep listening after your queued songs finish. Anthology prefers fresh tracks related to the song you chose and the song currently playing. When a manually queued song starts, new suggestions follow that song and your other manual entries stay in the queue. Suggestions carried over from queues saved before 0.2.18 may appear as manual entries.
+
+If fresh results are slow or run out, Anthology prepares an eligible track from the same run and can replay the current song when it is the only option. Permanently unavailable suggestions are skipped up to five times in a row. Only individual public song IDs are sent for related lookups. History and feedback stay on your device. Shuffle sits before Previous, and Repeat after Next cycles through off, all, and one.
+
+If YouTube explicitly requires age confirmation for a song, Music playback may try a closely matching official recording by the same artists. Versions with different titles, durations, or known clean/explicit differences are excluded. The original song title, artwork, queue, and history identity remain. Video playback and downloads retain the requested recording.
+
+## Video layout and subtitles
+
+Open **Comments** on a non-live video to load up to five top comments with author names, posting times, likes, and pinned or creator labels. **Load More** adds more comments. **Try Again** retries after an error and keeps any earlier pages. You can select or expand comment text. Comments are cached in memory for the session.
+
+Wide watch pages use the available width for both the video and proportionally larger suggestion cards; smaller windows place suggestions below the description. Theater details and suggestions also use the available width. Toggle **Theater mode** beside fullscreen, or press T while the video is focused, for a larger viewing area. Anthology remembers the choice. F11 fullscreen restores the selected layout when you leave. Version 0.2.5 keeps video and paused frames visible while resizing the window, changing between narrow and wide layouts, or entering and leaving fullscreen. Video credits show the primary channel, including videos opened from Music. Songs retain all artist credits. **Hide channel** targets the displayed primary video channel; **Hide artists** applies to the artists of a song.
+
+The timeline shows buffered progress. Dragging previews the target time and seeks precisely when released; keyboard or scroll changes are coalesced. Recoverable streaming failures receive up to three automatic attempts while preserving position and pause state. Certificate, proxy, and output failures have their own messages. Stop or a new selection cancels recovery. Upcoming preloaded songs can transition without stopping the playback engine; different audio formats or unavailable preloads can still leave a gap.
+
+Subtitle options include English and French, including regional variants. Manual captions take priority over automatic captions when both are available. Each language has one playable format. Public subtitle endpoints can still be unavailable independently of video playback.
+
+## Watchable videos and community tools
+
+The 0.2.8 upgrade clears old Video discovery caches once to remove Shorts inherited from earlier feeds. Subscriptions and saved playlists, likes, history, queues, downloads, and Music caches remain. Channel listings rebuild the Video caches and filter explicit Shorts entries; duration and title alone do not determine whether a video is a Short.
+
+Anthology hides videos whose listings explicitly identify them as members-only, paid, private, deleted, age-restricted, unplayable, or upcoming. Newly unavailable entries are also removed from discovery caches when encountered again. Saved playlist placeholders remain stored for refresh reconciliation but are hidden from the track list. Sparse public listings remain visible, so a regional restriction or a later availability change can still cause a playback error.
+
+Enable **DeArrow titles** or **DeArrow thumbnails** in **Preferences → Privacy → Community services** to reduce clickbait with trusted community replacements. Originals remain available when there is no suitable replacement, and turning the options off restores them. Expand **SponsorBlock categories** to choose additional automatic skips or enable the manual **Jump to highlight** button. These new options default to off. See [Settings and Local Data](https://github.com/anthology-app/desktop/wiki/Settings-and-Local-Data#privacy-and-history) for categories, privacy details, and cache clearing.
