@@ -19,11 +19,9 @@ The helper checks run offline. The public sample contacts YouTube and may downlo
 | Symptom | Try this |
 | --- | --- |
 | Video stutters | Disable **Preferences → Playback → Hardware decoding** and retry. |
-| Picture disappears after resizing | Update to 0.2.5 or later. |
 | Subtitles unavailable | Try another video. Caption availability can differ from playback availability. |
 | Cannot seek | Check whether the stream is live. |
 | Closing the window quits | Enable **Close to tray** and check that your desktop has a working tray host. |
-| An old build reports a non-C locale | Update the app. As a temporary workaround, run `LC_ALL=C.UTF-8 anthology`. |
 
 ## Downloads and library
 
@@ -34,7 +32,6 @@ The helper checks run offline. The public sample contacts YouTube and may downlo
 | A playlist refresh fails | Keep the saved copy and retry when connected. |
 | Subscriptions look unchanged | A successful refresh stays current for 30 minutes. |
 | Older uploads stop loading | Choose **Load older uploads**. Automatic loading requires unfiltered **Recent first**. |
-| An older version cannot open the library | See [downgrade and backup instructions](https://github.com/anthology-app/desktop/wiki/Installation#remove-or-downgrade). |
 | Android won’t connect | Follow the [sync checklist](https://github.com/anthology-app/desktop/wiki/Sync-with-Android#fix-a-connection). |
 
 ## Report a problem

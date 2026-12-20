@@ -15,11 +15,11 @@ On Arch Linux ARM, check [Deno availability](#deno-on-arch-linux-arm) first.
 
 - If you installed Anthology from a pacman repository, follow that repository’s upgrade instructions.
 - If you installed a package from GitHub Releases, install the new package over the existing version. You can keep your library and downloads.
-- **If you may need to downgrade**, quit Anthology and copy the [full data directory](https://github.com/anthology-app/desktop/wiki/Settings-and-Local-Data#library-and-maintenance) and any custom download folders before upgrading. A library export alone won’t restore your previous setup.
+- For a full backup, quit Anthology and copy the [application data directory](https://github.com/anthology-app/desktop/wiki/Settings-and-Local-Data#library-and-maintenance) and any custom download folders.
 
 ## Install or upgrade
 
-1. Open [GitHub Releases](https://github.com/anthology-app/desktop/releases) and expand **Assets** for the release you want.
+1. Open the [latest release](https://github.com/anthology-app/desktop/releases/latest) and expand **Assets**.
 2. Put the matching package and `SHA256SUMS` from that release in an empty folder.
 3. Open a terminal in that folder. This command installs the package only if verification succeeds.
 
@@ -51,27 +51,13 @@ Otherwise, use the separate Deno package.
 
 Check for Deno updates when upgrading Anthology.
 
-## Remove or downgrade
-
-### Uninstall Anthology
+## Uninstall Anthology
 
 ```sh
 sudo pacman -Rns anthology
 ```
 
 Removal keeps your library, caches and downloads. **Deleting the data directory also deletes downloads in the default folders.**
-
-### Return to an earlier version
-
-Check library compatibility before installing an older package.
-
-| Downgrade | What you need |
-| --- | --- |
-| Between 0.2.30, 0.2.31 and 0.2.32 | These versions use the same library format |
-| 0.2.30 or later to 0.2.29 or earlier | A full data backup from before the 0.2.30 upgrade |
-| 0.2.25 or later to 0.2.24 or earlier | A full data backup from before the 0.2.25 upgrade |
-
-Quit Anthology and [install the older package](#install-or-upgrade) from its release page. If the library format changed, restore the compatible backup before opening Anthology.
 
 ## Flatpak
 

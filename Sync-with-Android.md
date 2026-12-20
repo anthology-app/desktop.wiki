@@ -27,7 +27,7 @@ The first sync merges existing libraries. Incoming progress takes effect the nex
 ## Check progress
 
 - **Paired devices** shows how many updates arrived and when each device last connected.
-- Android 0.7.2 or later also reports when it completed sync.
+- The last sync time appears when Android reports it.
 - Android may delay background work to save battery. Use **Sync now** for an immediate check.
 
 ## Fix a connection

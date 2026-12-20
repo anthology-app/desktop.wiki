@@ -98,6 +98,4 @@ DeArrow changes only the display. Hover over a replacement title for the origina
 | Arch music and artwork caches | `~/.cache/anthology/` |
 | Flatpak test profile | `~/.var/app/com.vysp3r.Anthology/` |
 
-**Before a downgrade**, quit Anthology and copy the full application data directory and any custom download folders. A portable JSON backup alone is insufficient.
-
-See [installation and downgrades](https://github.com/anthology-app/desktop/wiki/Installation#remove-or-downgrade).
+For a full backup, quit Anthology and copy the application data directory and any custom download folders. A [library export](#library-backup) excludes downloaded media.
