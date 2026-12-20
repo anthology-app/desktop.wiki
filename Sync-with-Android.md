@@ -2,17 +2,17 @@
 
 Use the same local network or a VPN that lets your devices reach each other. Keep Anthology running on the computer during sync.
 
-1. On the computer, open **Preferences → Sync** and turn on **Enable sync**.
-2. Choose **Pair device**.
+1. On the computer, open **Preferences → Sync** and turn on **Enable Sync**.
+2. Choose **Pair Device**.
 3. On Android, open **Settings → Sync** and enable sync.
-4. Scan the QR code or use **Copy pairing code** and paste it on Android.
+4. Scan the QR code or use **Copy Pairing Code** and paste it on Android.
 5. Choose **Sync now** on Android to check the connection.
 
 **Keep the code private.** It works once and expires after five minutes. Never include it in a screenshot or bug report.
 
 ## Choose what to share
 
-Open **Sharing options**. History and progress start off. Both devices must allow a category for it to sync.
+On the computer, open **Preferences → Sync → Sharing Options**. **Share Playback History** and **Share Playback Progress** are off by default. Enable each option on both devices to share that data.
 
 | Data | When it syncs |
 | --- | --- |
@@ -26,7 +26,7 @@ The first sync merges existing libraries. Incoming progress takes effect the nex
 
 ## Check progress
 
-- **Paired devices** shows how many updates arrived and when each device last connected.
+- **Paired Devices** shows when each device last connected and how many updates Android has confirmed during a transfer.
 - The last sync time appears when Android reports it.
 - Android may delay background work to save battery. Use **Sync now** for an immediate check.
 
@@ -34,7 +34,7 @@ The first sync merges existing libraries. Incoming progress takes effect the nex
 
 | Problem | Try this |
 | --- | --- |
-| Desktop is unavailable | Open Anthology, unlock the desktop keyring and check that **Enable sync** says **Ready**. |
+| Desktop is unavailable | Open Anthology, unlock the desktop keyring and check that **Enable Sync** says **Ready**. |
 | Wrong network | Under **Advanced → Network address**, select the network you share with Android. |
 | Address changed | Check **Advanced → Computer address** and update the address on Android. |
 | Name doesn’t resolve | Try the computer’s numeric LAN address. Avoid loopback and wildcard addresses. |
@@ -46,10 +46,10 @@ The first sync merges existing libraries. Incoming progress takes effect the nex
 
 | Action | Result |
 | --- | --- |
-| Turn off **Enable sync** | Stops transfers and keeps the pairing. |
+| Turn off **Enable Sync** | Stops transfers and keeps the pairing. |
 | Choose **Disconnect** on desktop | Revokes that device’s access immediately. |
-| Choose **Forget desktop** on Android | Removes the saved desktop connection. |
+| Choose **Forget desktop** on Android | Removes the saved connection. If the computer was unreachable, choose **Disconnect** on the computer too. |
 
-Clearing shared history propagates to paired devices. Earlier activity can remain in the local sync journal for recovery.
+Turning off sharing leaves existing copies on the other device. To clear shared history on both devices, clear it while history sharing is enabled and let sync finish before disconnecting. Earlier activity can remain in the local sync journal for recovery.
 
 Keep a separate [backup](https://github.com/anthology-app/desktop/wiki/Settings-and-Local-Data#library-backup). Sync cannot recover changes lost from every device.

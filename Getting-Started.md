@@ -1,11 +1,11 @@
 ## Set up playback
 
-On Arch Linux, choose when to download yt-dlp. Flatpak test builds come with yt-dlp ready to use.
+Anthology uses yt-dlp to find playable streams and download media. On Arch Linux, choose when to download it. Flatpak test builds come with yt-dlp ready to use.
 
 | On first launch | What happens |
 | --- | --- |
 | **Set Up Playback** | Downloads yt-dlp from GitHub now. |
-| **Do This Later** | Downloads it the first time you play or save media. |
+| **Do This Later** | Downloads it the first time you play or download media that needs it. |
 
 The Arch package checks for yt-dlp updates in the background after you use it. To update yt-dlp in a Flatpak test build, install a newer bundle.
 
@@ -26,11 +26,13 @@ Press **Ctrl+P** to expand the player. Use **Back** to keep listening while you 
 | A specific link | Paste a YouTube or YouTube Music link and press **Enter**. |
 | Something you searched for recently | Open the empty search field. |
 
+Use the arrow keys to highlight a suggestion. Press **Enter** to select it or **Escape** to keep typing.
+
 A timestamp in a link overrides your saved position. Without one, the video resumes normally. Shorts are unsupported.
 
 ## Open the menu
 
-Right-click a card, touch and hold it, or focus it and press **Shift+F10**. From there you can queue, like, save, download or share the item.
+Right-click a card, touch and hold it, or focus it and press **Shift+F10**. The available actions depend on the item. For example, choose **Play Next** to put a song first in the [queue](https://github.com/anthology-app/desktop/wiki/Playback#choose-what-plays-next) or **Download** to [save it offline](https://github.com/anthology-app/desktop/wiki/Downloads).
 
 ## Get help
 

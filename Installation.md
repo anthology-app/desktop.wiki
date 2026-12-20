@@ -15,7 +15,7 @@ On Arch Linux ARM, check [Deno availability](#deno-on-arch-linux-arm) first.
 
 - If you installed Anthology from a pacman repository, follow that repository’s upgrade instructions.
 - If you installed a package from GitHub Releases, install the new package over the existing version. You can keep your library and downloads.
-- For a full backup, quit Anthology and copy the [application data directory](https://github.com/anthology-app/desktop/wiki/Settings-and-Local-Data#library-and-maintenance) and any custom download folders.
+- To back up your library and media, quit Anthology and copy the [application data directory](https://github.com/anthology-app/desktop/wiki/Settings-and-Local-Data#library-and-maintenance) and any custom download folders.
 
 ## Install or upgrade
 
@@ -40,7 +40,7 @@ Anthology needs Deno 2.x, version 2.9.8 or newer. If your repositories provide i
 
 Otherwise, use the separate Deno package.
 
-1. Download and extract `anthology-VERSION.tar.gz` from the same release.
+1. Open the [latest release](https://github.com/anthology-app/desktop/releases/latest). Under **Assets**, download and extract `anthology-VERSION.tar.gz`, where `VERSION` is the release number.
 2. Review the [Deno recipe](https://github.com/anthology-app/desktop/blob/main/packaging/arch/deno-bin/PKGBUILD).
 3. From the extracted source directory, run these commands as a regular user.
 
@@ -49,7 +49,7 @@ Otherwise, use the separate Deno package.
    (cd packaging/arch/deno-bin && makepkg -si)
    ```
 
-Check for Deno updates when upgrading Anthology.
+Return to [Install or upgrade](#install-or-upgrade) to install Anthology. Check for Deno updates when upgrading Anthology.
 
 ## Uninstall Anthology
 

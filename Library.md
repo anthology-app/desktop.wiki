@@ -4,8 +4,8 @@ Pick **Video** or **Music** in the sidebar. Each mode keeps its own library.
 
 | Looking for | Open |
 | --- | --- |
-| Channels or artists | **Subscriptions** or **Artist follows** |
-| Favorites | **Liked videos** or **Liked songs** |
+| Channels or artists | **Subscriptions** or **Followed Artists** |
+| Favorites | **Liked Videos** or **Liked Songs** |
 | Recent plays | **History** |
 | Saved collections | **Playlists** |
 | A title across collections | **Search → Your Library** |
@@ -23,19 +23,19 @@ A page filter searches only that collection. Choose **Clear Filter** to see ever
 Open **Video → Subscriptions**. Saved uploads appear immediately. Successful refreshes stay current for 30 minutes.
 
 - In **Recent first**, scroll near the end with no filters active.
-- With a filter or another sort order, choose **Load older uploads**.
-- If loading stops, choose the button again or select **Try again**.
+- With a filter or another sort order, choose **Load Older Uploads**.
+- If loading stops, choose the button again or select **Try Again**.
 
 Unsubscribing removes that channel’s entries from the feed.
 
 ## Create or save a playlist
 
-Choose **Add playlist** beside the Playlists heading.
+Open **Playlists** and choose **Add Playlist**.
 
-| Option | What you can change |
+| Option | How to use it |
 | --- | --- |
-| **Create Playlist** | Rename it, edit the items or change their order. |
-| **Save Public Playlist** | Keep a read-only copy. Previously saved tracks remain playable during refresh. |
+| **New Playlist** | Give it a name, then add, remove or reorder items. |
+| **Save Public Playlist** | Paste a YouTube playlist link or ID. Choose **Refresh Playlist** to update the read-only copy. |
 
 To keep the files offline, choose [Download playlist](https://github.com/anthology-app/desktop/wiki/Downloads).
 
@@ -43,13 +43,13 @@ To keep the files offline, choose [Download playlist](https://github.com/antholo
 
 - **Continue watching** lists unfinished videos. **Watch again** lists completed ones.
 - Use a video’s menu to mark it watched or unwatched, or to reset its progress.
-- **Favorites mix** uses liked and frequently played songs. **Discovery mix** suggests music you haven’t played or saved.
+- **Favorites Mix** shuffles up to 50 liked songs. **Discovery Mix** suggests music you haven’t played or saved.
 - Use the card menu to dismiss an item or hide a creator. **Reset recommendations** clears feedback and keeps your library and history.
 
 ## Share a link
 
-1. Below a video, open **… → Share**.
-2. For a seekable video, turn on **Include timestamp** to share the position captured when you opened the dialog.
-3. Choose **Copy link**.
+1. Below a video, open **More Media Actions → Share**.
+2. For a seekable video, turn on **Include Timestamp** to share the position captured when you opened the dialog.
+3. Choose **Copy Link**.
 
-For music, choose **Song options → Copy song link**.
+For music, choose **Song Options → Copy Song Link**.

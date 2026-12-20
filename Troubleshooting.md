@@ -3,7 +3,7 @@
 1. Check your connection and try another public video or song.
 2. Open **Preferences → General → Troubleshooting**. Check the Video and Music helper rows.
 3. Under **Public Playback Check**, choose **Run Check**. It plays a short public sample silently. Choose **Cancel** to stop.
-4. Fix the reported issue and choose **Retry Playback**.
+4. Use the table below to address the result. For a failed search, submit it again. For a failed stream, return to the player and choose **Retry Playback**.
 
 The helper checks run offline. The public sample contacts YouTube and may download yt-dlp on first use with the Arch package.
 
@@ -18,20 +18,20 @@ The helper checks run offline. The public sample contacts YouTube and may downlo
 
 | Symptom | Try this |
 | --- | --- |
-| Video stutters | Disable **Preferences → Playback → Hardware decoding** and retry. |
+| Video stutters | Disable **Preferences → Playback → Hardware Decoding** and retry. |
 | Subtitles unavailable | Try another video. Caption availability can differ from playback availability. |
 | Cannot seek | Check whether the stream is live. |
-| Closing the window quits | Enable **Close to tray** and check that your desktop has a working tray host. |
+| Closing the window quits | Enable **Close to Tray** and check that your desktop has a working tray host. |
 
 ## Downloads and library
 
 | Symptom | Try this |
 | --- | --- |
 | A download fails | Check free space and folder permissions, then choose **Retry Download**. |
-| A song is missing offline | Only complete songs appear in **Cached Songs**. Use [Downloads](https://github.com/anthology-app/desktop/wiki/Downloads) to keep a copy. |
+| A song is missing offline | Check **Offline → Cached Songs**. Only complete songs appear there. Use [Downloads](https://github.com/anthology-app/desktop/wiki/Downloads) to keep a copy. |
 | A playlist refresh fails | Keep the saved copy and retry when connected. |
-| Subscriptions look unchanged | A successful refresh stays current for 30 minutes. |
-| Older uploads stop loading | Choose **Load older uploads**. Automatic loading requires unfiltered **Recent first**. |
+| Subscriptions look unchanged | A successful refresh stays current for 30 minutes. Check the [subscription feed instructions](https://github.com/anthology-app/desktop/wiki/Library#load-older-uploads). |
+| Older uploads stop loading | Choose **Load Older Uploads**. Automatic loading requires unfiltered **Recent first**. |
 | Android won’t connect | Follow the [sync checklist](https://github.com/anthology-app/desktop/wiki/Sync-with-Android#fix-a-connection). |
 
 ## Report a problem

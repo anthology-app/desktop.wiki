@@ -1,3 +1,5 @@
+Anthology lets you watch YouTube videos and listen to YouTube Music on Linux without signing in.
+
 ## What do you want to do?
 
 | Task | Guide |
@@ -9,6 +11,7 @@
 | Save media for offline playback and manage files | [Downloads](https://github.com/anthology-app/desktop/wiki/Downloads) |
 | Use keyboard shortcuts or keep music playing in the tray | [Desktop controls and shortcuts](https://github.com/anthology-app/desktop/wiki/Desktop-Controls) |
 | Manage history, network access, caches, and backups | [Settings and local data](https://github.com/anthology-app/desktop/wiki/Settings-and-Local-Data) |
+| Connect an AI client or review its access | [Local MCP server](https://github.com/anthology-app/desktop/wiki/Settings-and-Local-Data#local-mcp-server) |
 | Pair a device or choose what to share | [Sync with Android](https://github.com/anthology-app/desktop/wiki/Sync-with-Android) |
 | Fix playback, startup, or download problems | [Troubleshooting](https://github.com/anthology-app/desktop/wiki/Troubleshooting) |
 
