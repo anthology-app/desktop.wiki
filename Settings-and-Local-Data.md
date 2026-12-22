@@ -14,6 +14,8 @@ Open **Preferences** from the main menu.
 | Songs to preload | 1 | Choose 0–5. Zero stops preloading. |
 | Normalize Music Volume | Off | Evens out song volume, including downloads. |
 
+In **0.2.33**, open **Playback Statistics** to see the active decoder, resolution, buffering and dropped frames. Anthology tries direct GPU decoding on supported systems and can fall back to copy-based or software decoding.
+
 Restored queues wait for you to start playback. Set **Autoplay** separately in the Video and Music queues.
 
 ## Network
@@ -90,11 +92,17 @@ All start off under **Privacy → Community Services**.
 | DeArrow Thumbnails | Selected video frames | Video ID and time to `dearrow-thumb.ajay.app` |
 | Return YouTube Dislike | Estimated dislikes | Video ID to `returnyoutubedislikeapi.com` |
 
-DeArrow changes only the display. Hover over a replacement title for the original. Turn the options off to restore the original titles and images.
+In **0.2.33**, SponsorBlock marks segments on the timeline. Choose automatic skipping, a prompt or neither for each category. You can undo a skip or jump to a highlight.
+
+DeArrow changes only the display. In **0.2.33**, choose **Show Original Metadata** in a video’s menu to temporarily restore its title and thumbnail. Hover over a replacement title for the original. Turn the options off to restore the original titles and images.
 
 ## Local MCP server
 
-The MCP server is off by default. While it’s on, **any MCP client running under your desktop account** can read your library and history, control playback, edit playlists and manage downloads. Clients may send results to their AI provider.
+The MCP server is off by default. While enabled, any process running under your desktop account can connect. Clients may send results to their AI provider.
+
+In **0.2.33**, access starts at **Read Only**, including when upgrading from 0.2.32 with the server enabled. Clients can read playback, queues and playlists and look up public media. Choose **Playback Control** to allow playback and queue changes, **Custom** to grant individual permissions for playback, library edits, downloads and history, or **Full Access** to allow all four. Changing permissions disconnects all clients. Reconnect to use the new permissions.
+
+In **0.2.32**, enabling the server also allows history access, playback control, playlist edits and download management.
 
 1. Open **Preferences → Privacy → MCP Server** and turn on **Enable MCP Server**.
 2. Choose **Copy Connection Command** and paste it into your client’s local stdio server setup.
